@@ -611,7 +611,7 @@ function renderCourse(id) {
     <p class="crumb"><a href="#/courses">전체 강의</a> &gt; <a href="#/courses?cat=${encodeURIComponent(c.category)}">${c.category}</a></p>
     <div class="detail">
       <div>
-        <img class="detail-img" src="${c.image}" alt="" width="800" height="600">
+        <img class="detail-img" src="${c.image}" alt="${esc(c.title)} 강의 대표 그림" width="800" height="600">
         <div class="tags"><span><i class="dot c-${colorOf(c.category)}"></i>${c.category}</span><span>${c.level}</span></div>
         <h1>${esc(c.title)}</h1>
         <p class="lead">${esc(c.description)}</p>
@@ -814,7 +814,7 @@ function route() {
   const views = { courses: "courses", course: "course", cart: "cart", checkout: "checkout", done: "done", login: "login", signup: "signup", mypage: "mypage", classroom: "classroom", learn: "learn", preview: "learn", certificate: "certificate" };
   const view = views[name] || "home";
   if ((view === "login" || view === "signup") && me()) { location.replace("#/mypage"); return; }
-  document.title = TITLES[view] ? TITLES[view] + " | 모두의배움" : "모두의배움 | 누구나 쉽게 따라 하는 온라인 강의";
+  document.title = TITLES[view] ? TITLES[view] + " | 모두의배움" : "모두의배움 | AI·디지털 활용 온라인 강의";
   $("#learnBody").innerHTML = ""; // 화면을 떠나면 영상 재생을 멈춥니다.
   $$(".view").forEach((v) => (v.hidden = v.id !== "view-" + view));
   $$("[data-nav]").forEach((a) => (a.dataset.nav === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
