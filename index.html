@@ -66,13 +66,32 @@
       </a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
       <nav class="nav" id="nav" aria-label="주 메뉴">
-        <a href="#/" data-nav="home">홈</a>
+        <a href="#/guide" data-nav="guide">이용 안내</a>
         <a href="#/courses" data-nav="courses">전체 강의</a>
+        <a href="#/diagnostic" data-nav="diagnostic">자가진단</a>
+        <a href="#/assignments" data-nav="assignments">과제</a>
+        <a href="#/prompt" data-nav="prompt">프롬프트 연습</a>
+        <a href="#/community" data-nav="community">커뮤니티</a>
         <a href="#/classroom" data-nav="classroom">내 강의실</a>
         <a href="#/mypage" data-nav="mypage" id="navMember">마이페이지</a>
         <a href="#/login" data-nav="login" id="navLogin">로그인</a>
         <button type="button" id="navLogout" hidden>로그아웃</button>
       </nav>
+      <details class="settings" id="settings">
+        <summary>화면 설정</summary>
+        <div class="settings-box">
+          <fieldset><legend>화면 밝기</legend>
+            <label><input type="radio" name="theme" value="light"><span>밝게</span></label>
+            <label><input type="radio" name="theme" value="dark"><span>어둡게</span></label>
+            <label><input type="radio" name="theme" value="auto"><span>기기 설정</span></label>
+          </fieldset>
+          <fieldset><legend>글자 크기</legend>
+            <label><input type="radio" name="size" value="1"><span>보통</span></label>
+            <label><input type="radio" name="size" value="1.12"><span>크게</span></label>
+            <label><input type="radio" name="size" value="1.25"><span>아주 크게</span></label>
+          </fieldset>
+        </div>
+      </details>
       <a class="cart-link" href="#/cart" data-nav="cart">장바구니 <b id="cartCount">0</b></a>
     </div>
   </header>
@@ -125,7 +144,14 @@
         </div>
       </section>
 
-      <section class="wrap cat-grid" id="homeCats" aria-label="강의 분류"></section>
+      <section class="stats-band" aria-label="한눈에 보는 모두의배움"><ul class="wrap stats" id="stats"></ul></section>
+
+      <section class="wrap block picker" id="picker" aria-label="차시 펼쳐 보기"></section>
+
+      <section class="wrap block">
+        <div class="block-head"><h2><span>입문부터 중급까지</span> 이어지는 커리큘럼</h2><a href="#/courses">전체 강의 보기</a></div>
+        <div class="cat-grid" id="homeCats"></div>
+      </section>
 
       <section class="wrap block">
         <div class="block-head">
@@ -136,11 +162,32 @@
       </section>
 
       <section class="wrap block">
+        <div class="block-head"><h2><span>수강하지 않아도</span> 열려 있는 학습 자원</h2></div>
+        <div class="res">
+          <a href="#/diagnostic"><i class="dot c-blue"></i><h3>자가진단</h3><p>아홉 문항에 답하면 시작할 난이도와 강의를 추천합니다.</p></a>
+          <a href="#/assignments"><i class="dot c-pink"></i><h3>과제와 채점 기준</h3><p>강의마다 하나씩 있는 과제와 채점 기준을 미리 볼 수 있습니다.</p></a>
+          <a href="#/prompt"><i class="dot c-yellow"></i><h3>프롬프트 연습</h3><p>내가 쓴 프롬프트에 빠진 것이 있는지 점검합니다.</p></a>
+          <a href="#/community"><i class="dot c-green"></i><h3>커뮤니티</h3><p>궁금한 점과 배운 내용, 완성한 결과물을 기록합니다.</p></a>
+        </div>
+      </section>
+
+      <section class="wrap block">
+        <div class="block-head"><h2><span>강의마다 하나씩</span> 완성하는 결과물</h2><a href="#/assignments">전체 과제 보기</a></div>
+        <ul class="works" id="homeWorks"></ul>
+      </section>
+
+      <section class="wrap block">
         <div class="grade-panel">
           <h2><span>배울수록</span> 쌓이는 포인트</h2>
           <p id="gradeIntro"></p>
           <ol class="grades" id="homeGrades"></ol>
         </div>
+      </section>
+
+      <section class="wrap block cta">
+        <h2><span>무엇부터 배울지</span> 고민된다면</h2>
+        <p>자가진단으로 나에게 맞는 첫 강의를 찾아 보세요.</p>
+        <div class="actions"><a class="btn" href="#/diagnostic">자가진단 시작하기</a><a class="btn btn-line" href="#/guide">이용 안내 보기</a></div>
       </section>
     </section>
 
@@ -166,6 +213,40 @@
 
     <!-- 강의 상세 -->
     <section class="view" id="view-course" hidden aria-label="강의 상세"><div class="wrap" id="courseDetail"></div></section>
+
+    <!-- 자가진단 -->
+    <section class="view" id="view-diagnostic" hidden>
+      <div class="page-head aura-by"><div class="wrap"><h1>자가진단</h1><p>아홉 문항에 답하면 시작할 난이도와 강의를 추천합니다.</p></div></div>
+      <div class="wrap" id="diagnosticBody"></div>
+    </section>
+
+    <!-- 과제 -->
+    <section class="view" id="view-assignments" hidden>
+      <div class="page-head aura-gy"><div class="wrap"><h1>과제와 채점 기준</h1><p>누구나 미리 볼 수 있고, 수강 중인 강의의 과제는 바로 제출할 수 있습니다.</p></div></div>
+      <div class="wrap" id="assignmentsBody"></div>
+    </section>
+
+    <!-- 프롬프트 연습 -->
+    <section class="view" id="view-prompt" hidden>
+      <div class="page-head aura-by"><div class="wrap"><h1>프롬프트 연습</h1><p>역할, 상황, 할 일, 조건, 출력 형식이 들어 있는지 점검합니다.</p></div></div>
+      <div class="wrap prompt-grid">
+        <form id="promptForm" novalidate>
+          <label>내 프롬프트<textarea name="prompt" rows="11" maxlength="4000" placeholder="예: 너는 여행 플래너야. 나는 부모님과 갈 부산 여행을 준비하고 있어. 하루 세 곳 이하로 일정을 만들어 줘. 시간, 장소, 할 일을 표로 정리해 줘."></textarea><small>입력한 내용은 저장하거나 보내지 않습니다.</small></label>
+          <p class="error" role="alert"></p>
+          <button class="btn" type="submit">점검하기</button>
+        </form>
+        <div id="promptResult" aria-live="polite"><h2>좋은 프롬프트의 다섯 가지</h2><p>프롬프트를 쓰고 점검하기를 누르면, 무엇이 들어 있고 무엇이 빠졌는지 여기에 나옵니다.</p></div>
+      </div>
+    </section>
+
+    <!-- 커뮤니티 -->
+    <section class="view" id="view-community" hidden>
+      <div class="page-head aura-gy"><div class="wrap"><h1>커뮤니티</h1><p>궁금한 점과 배운 내용, 완성한 결과물을 기록하세요.</p></div></div>
+      <div class="wrap narrow-l" id="communityBody"></div>
+    </section>
+
+    <!-- 이용 안내 -->
+    <section class="view" id="view-guide" hidden aria-label="이용 안내"><div class="wrap guide" id="guideBody"></div></section>
 
     <!-- 장바구니 -->
     <section class="view" id="view-cart" hidden><div class="wrap narrow">
@@ -226,9 +307,13 @@
 
   <footer class="footer">
     <div class="wrap footer-in">
-      <div>
-        <strong>모두의배움</strong>
-        <p>배움으로 세상을 만나다.</p>
+      <div class="footer-top">
+        <div><strong>모두의배움</strong><p>배움으로 세상을 만나다.</p></div>
+        <nav aria-label="바로가기"><h2>바로가기</h2><ul>
+          <li><a href="#/guide">이용 안내</a></li><li><a href="#/courses">전체 강의</a></li><li><a href="#/diagnostic">자가진단</a></li>
+          <li><a href="#/assignments">과제와 채점 기준</a></li><li><a href="#/prompt">프롬프트 연습</a></li><li><a href="#/community">커뮤니티</a></li>
+          <li><a href="#/guide/teachers">강사 소개</a></li><li><a href="#/classroom">내 강의실</a></li><li><a href="#/guide/trial">체험용 사이트 안내</a></li>
+        </ul></nav>
       </div>
       <p>체험용 사이트입니다. 실제 결제는 이루어지지 않으며, 강의와 강사 정보는 예시입니다.</p>
       <p>© 2026 모두의배움</p>

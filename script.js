@@ -393,6 +393,99 @@ const LESSONS = [
   { id: 222, courseId: 32, order: 7, title: "석 달 로드맵 완성하기", minutes: 22, isPreview: false, videoUrl: "" }
 ];
 
+// 과제 (강의마다 1개)
+const ASSIGNMENTS = [
+  { id: 1, courseId: 1, title: "AI 첫 질문 기록", output: "질문과 답변 기록 1건", requirements: ["평소 궁금했던 것을 AI에게 묻고 답을 붙입니다", "이어서 물은 질문을 두 개 이상 적습니다", "도움이 된 점과 아쉬운 점을 적습니다"] },
+  { id: 2, courseId: 2, title: "나의 생활 질문 목록", output: "질문 목록 10개", requirements: ["장보기, 길 찾기처럼 상황을 정합니다", "상황마다 말로 물을 질문을 적습니다", "직접 써 본 질문에 표시합니다"] },
+  { id: 3, courseId: 3, title: "프롬프트 고쳐 쓰기", output: "수정 전후 프롬프트 1쌍", requirements: ["처음 쓴 프롬프트와 답을 적습니다", "역할, 상황, 조건, 형식을 넣어 고칩니다", "답이 어떻게 달라졌는지 비교합니다"] },
+  { id: 4, courseId: 4, title: "1박 2일 여행 일정표", output: "날짜별 일정표 1부", requirements: ["인원과 예산 조건을 적습니다", "시간대별 동선을 넣습니다", "직접 확인한 운영 시간을 표시합니다"] },
+  { id: 5, courseId: 5, title: "AI 답변 검증 기록", output: "검증 기록 1부", requirements: ["AI 답변 하나를 고릅니다", "출처를 두 곳 이상 찾아 비교합니다", "맞은 내용과 틀린 내용을 나눕니다"] },
+  { id: 6, courseId: 6, title: "같은 그림체 이미지 3장", output: "이미지 3장과 프롬프트", requirements: ["한 가지 주제를 정합니다", "구도를 바꾸며 그림체를 유지합니다", "사용한 프롬프트를 함께 적습니다"] },
+  { id: 7, courseId: 7, title: "챗봇 설계서", output: "설계서 1부와 시험 기록", requirements: ["챗봇의 역할과 답하지 않을 범위를 적습니다", "예상 질문과 답을 열 개 정리합니다", "시험하며 고친 내용을 적습니다"] },
+  { id: 8, courseId: 8, title: "나를 소개하는 웹페이지", output: "공개한 페이지 주소", requirements: ["이름, 하는 일, 연락 방법을 넣습니다", "휴대폰 화면에서도 확인합니다", "AI에게 요청한 문장을 세 개 적습니다"] },
+  { id: 9, courseId: 9, title: "30초 소개 영상", output: "영상 1편", requirements: ["소개할 물건이나 장소를 정합니다", "세 가지 구도로 촬영합니다", "소리가 또렷한지 확인합니다"] },
+  { id: 10, courseId: 10, title: "세로 숏폼 1편", output: "1분 이내 영상 1편", requirements: ["첫 3초에 핵심 장면을 넣습니다", "모든 말에 자막을 넣습니다", "표지 이미지를 만듭니다"] },
+  { id: 11, courseId: 11, title: "여섯 장 카드뉴스", output: "카드 6장", requirements: ["알릴 소식 하나를 정합니다", "한 장에 한 문장만 씁니다", "색을 두 가지로 맞춥니다"] },
+  { id: 12, courseId: 12, title: "행사 홍보 포스터", output: "포스터 1장", requirements: ["일시, 장소, 대상, 신청 방법을 넣습니다", "AI로 만든 배경을 사용합니다", "잘못 나온 글자가 없는지 확인합니다"] },
+  { id: 13, courseId: 13, title: "시리즈 썸네일 3장", output: "썸네일 3장", requirements: ["핵심 단어를 세 개 이하로 씁니다", "세 장의 형식을 맞춥니다", "작은 화면에서 읽히는지 확인합니다"] },
+  { id: 14, courseId: 14, title: "첫 회 오디오", output: "5분 음성과 대본", requirements: ["주제와 듣는 사람을 정합니다", "말하듯 읽히는 대본을 씁니다", "잡음을 줄여 저장합니다"] },
+  { id: 15, courseId: 15, title: "사진이 있는 블로그 글", output: "글 1편", requirements: ["읽는 사람을 한 줄로 적습니다", "소제목을 세 개 이상 씁니다", "직접 찍은 사진을 넣습니다"] },
+  { id: 16, courseId: 16, title: "영상 기획안과 스토리보드", output: "기획안 1부와 장면 8개", requirements: ["전하고 싶은 한 문장을 씁니다", "장면을 순서대로 그립니다", "촬영에 필요한 것을 적습니다"] },
+  { id: 17, courseId: 17, title: "한 달 가계부", output: "표 1개", requirements: ["날짜, 항목, 금액 칸을 만듭니다", "합계와 평균을 자동으로 구합니다", "항목별로 골라 봅니다"] },
+  { id: 18, courseId: 18, title: "자동 계산표", output: "함수를 넣은 표 1개", requirements: ["조건에 맞는 값을 세거나 더합니다", "다른 표에서 값을 찾아옵니다", "사용한 함수를 설명합니다"] },
+  { id: 19, courseId: 19, title: "상황별 업무 메일 3통", output: "메일 초안 3통", requirements: ["요청, 거절, 사과 메일을 씁니다", "제목만 봐도 용건이 보이게 합니다", "AI 초안에서 고친 부분을 표시합니다"] },
+  { id: 20, courseId: 20, title: "5장 발표 자료", output: "발표 자료 5장", requirements: ["결론을 첫 장에 적습니다", "한 장에 한 메시지만 담습니다", "도표를 하나 이상 넣습니다"] },
+  { id: 21, courseId: 21, title: "한 쪽 회의록", output: "회의록 1부", requirements: ["결정된 일과 할 일을 나눕니다", "담당자와 기한을 적습니다", "AI 요약에서 고친 내용을 표시합니다"] },
+  { id: 22, courseId: 22, title: "한 장 데이터 보고서", output: "보고서 1장", requirements: ["전할 내용을 한 문장으로 씁니다", "알맞은 그래프를 고릅니다", "그 그래프를 고른 까닭을 적습니다"] },
+  { id: 23, courseId: 23, title: "한 주 계획과 돌아보기", output: "주간 계획 1부", requirements: ["할 일을 작게 나눕니다", "달력에 시간을 정합니다", "끝난 일과 미룬 일을 돌아봅니다"] },
+  { id: 24, courseId: 24, title: "자동화 흐름 1개", output: "흐름도와 실행 기록", requirements: ["반복하는 업무 하나를 고릅니다", "시작 조건과 할 일을 그립니다", "실행 결과와 오류를 적습니다"] },
+  { id: 25, courseId: 25, title: "강점 소개문", output: "소개문 1편", requirements: ["기억나는 경험을 세 가지 적습니다", "강점을 단어 하나로 정합니다", "사례로 뒷받침합니다"] },
+  { id: 26, courseId: 26, title: "한 장 이력서", output: "이력서 1장", requirements: ["채용 공고의 핵심 조건을 적습니다", "경력을 성과 중심으로 씁니다", "개인정보는 지우고 제출합니다"] },
+  { id: 27, courseId: 27, title: "자기소개서 한 문항", output: "답변 1편", requirements: ["내 경험을 네 단계로 정리합니다", "AI에게 편집을 맡깁니다", "내 말투로 바꾼 부분을 표시합니다"] },
+  { id: 28, courseId: 28, title: "1분 자기소개", output: "대본과 연습 기록", requirements: ["1분 안에 말할 대본을 씁니다", "세 번 이상 연습합니다", "고친 점을 적습니다"] },
+  { id: 29, courseId: 29, title: "작업 하나 소개하기", output: "포트폴리오 2쪽", requirements: ["보여 줄 작업 하나를 고릅니다", "맡은 역할과 과정을 적습니다", "사진이나 화면을 넣습니다"] },
+  { id: 30, courseId: 30, title: "10분 강의 교안", output: "교안 1부", requirements: ["배우는 사람과 학습 목표를 적습니다", "도입, 전개, 마무리로 나눕니다", "실습 활동을 하나 넣습니다"] },
+  { id: 31, courseId: 31, title: "한 달 콘텐츠 계획", output: "프로필과 계획표 1부", requirements: ["나를 한 문장으로 소개합니다", "이야깃거리를 여덟 개 적습니다", "올릴 날짜를 정합니다"] },
+  { id: 32, courseId: 32, title: "석 달 로드맵", output: "실행 계획 1부", requirements: ["옮기고 싶은 직무를 정합니다", "가진 역량과 필요한 역량을 비교합니다", "달마다 할 일을 적습니다"] }
+];
+
+// 과제 채점 기준(루브릭): 합계 100점
+const RUBRIC = [
+  { id: 1, name: "요구 사항", points: 40, description: "과제에서 요구한 내용을 모두 담았습니다" },
+  { id: 2, name: "실제 활용", points: 30, description: "내 생활이나 업무에 바로 쓸 수 있습니다" },
+  { id: 3, name: "완성도", points: 20, description: "읽는 사람이 쉽게 이해하도록 정리했습니다" },
+  { id: 4, name: "돌아보기", points: 10, description: "잘된 점과 고칠 점을 스스로 적었습니다" }
+];
+
+// 자가진단 문항 (분류마다 2개)
+const DIAGNOSTIC = [
+  { id: 1, category: "AI 활용", text: "AI에게 질문하고 답변을 이어서 다듬을 수 있다" },
+  { id: 2, category: "AI 활용", text: "역할, 상황, 형식을 넣어 프롬프트를 쓸 수 있다" },
+  { id: 3, category: "미디어 제작", text: "스마트폰으로 찍은 영상을 자르고 자막을 넣을 수 있다" },
+  { id: 4, category: "미디어 제작", text: "카드뉴스나 포스터를 직접 디자인할 수 있다" },
+  { id: 5, category: "업무 생산성", text: "스프레드시트로 합계를 구하고 자료를 정렬할 수 있다" },
+  { id: 6, category: "업무 생산성", text: "보고서나 발표 자료의 순서를 스스로 짤 수 있다" },
+  { id: 7, category: "진로·취업", text: "내 강점을 사례와 함께 설명할 수 있다" },
+  { id: 8, category: "진로·취업", text: "직무에 맞춰 이력서나 포트폴리오를 정리할 수 있다" }
+];
+const DIAGNOSTIC_ANSWERS = [
+  { score: 0, label: "아직 어려워요" },
+  { score: 1, label: "도움이 있으면 해요" },
+  { score: 2, label: "혼자 할 수 있어요" }
+];
+
+// 프롬프트 점검 기준: words 가운데 하나라도 들어 있으면 통과
+const PROMPT_CHECKS = [
+  { id: 1, name: "역할", words: ["너는", "당신은", "역할", "전문가", "담당자야", "강사야", "입장에서"], tip: "AI가 맡을 역할을 적어 보세요. 예: 너는 10년 차 여행 플래너야." },
+  { id: 2, name: "상황", words: ["나는", "저는", "우리", "상황", "때문에", "위해", "대상", "준비"], tip: "내가 누구이고 왜 필요한지 적어 보세요. 예: 나는 부모님과 갈 여행을 준비하고 있어." },
+  { id: 3, name: "할 일", words: ["해줘", "해 줘", "알려", "만들어", "작성", "써줘", "써 줘", "정리", "추천", "요약", "번역", "고쳐"], tip: "무엇을 해 달라는지 동작으로 끝내세요. 예: 일정표를 만들어 줘." },
+  { id: 4, name: "조건", words: ["조건", "이내", "이하", "이상", "까지", "빼고", "제외", "말고", "반드시", "예산", "말투", "쉬운"], tip: "분량, 말투, 넣지 말아야 할 것을 적어 보세요. 예: 하루 세 곳 이하로 해 줘." },
+  { id: 5, name: "출력 형식", words: ["형식", "표로", "목록", "단계", "문장으로", "순서대로", "번호", "제목", "글자", "개로"], tip: "답의 모양을 정하세요. 예: 시간, 장소, 할 일을 표로 정리해 줘." }
+];
+
+// 커뮤니티 글 종류
+const POST_KINDS = ["질문", "학습 기록", "결과물 나눔"];
+
+// 이용 안내
+const GUIDES = [
+  { id: "about", title: "모두의배움은 어떤 곳인가요", sections: [
+    { heading: "배워서 직접 만드는 온라인 강의", text: "처음 배우는 사람도 화면을 보며 따라 하고, 강의마다 결과물 하나를 완성합니다." },
+    { heading: "강의를 마치면", list: ["배운 도구를 내 생활과 업무에 바로 씁니다", "강의마다 과제 하나를 직접 완성합니다", "채점 기준으로 내 결과물을 스스로 점검합니다", "진도율 100%가 되면 수료증을 받습니다"] },
+    { heading: "이런 분께 맞습니다", list: ["AI와 디지털 활용을 처음 시작하는 분", "업무와 콘텐츠 제작 시간을 줄이고 싶은 분", "새로운 일을 준비하는 분"] }
+  ] },
+  { id: "how", title: "학습 순서와 수료 기준", sections: [
+    { heading: "학습 순서", list: ["자가진단으로 시작할 난이도를 찾습니다", "1강 맛보기를 들어 보고 강의를 고릅니다", "내 강의실에서 차시를 순서대로 듣습니다", "과제를 제출하고 채점 기준으로 점검합니다"], ordered: true },
+    { heading: "수료 기준", text: "모든 차시를 학습 완료로 표시하면 수료증이 나옵니다. 과제 제출은 수료 조건이 아니지만, 배운 내용을 내 것으로 만드는 가장 좋은 방법입니다." },
+    { heading: "수강 기간", text: "강의마다 60일, 90일, 120일 가운데 하나로 정해져 있고 결제한 날부터 시작합니다. 남은 기간은 내 강의실에서 확인합니다." }
+  ] },
+  { id: "teachers", title: "강사 소개", teachers: true, sections: [] },
+  { id: "trial", title: "체험용 사이트 안내", sections: [
+    { heading: "실제 결제는 없습니다", text: "체험 결제는 주문 내역만 남깁니다. 카드 정보를 묻지 않습니다." },
+    { heading: "기록은 이 브라우저에만 저장됩니다", text: "회원 정보, 학습 진도, 과제, 커뮤니티 글은 지금 쓰는 브라우저에만 남습니다. 다른 기기에서는 보이지 않고, 다른 사람에게도 보이지 않습니다. 인터넷 사용 기록을 지우면 함께 사라집니다." },
+    { heading: "개인정보를 적지 마세요", text: "실제로 쓰는 비밀번호나 주민등록번호 같은 개인정보는 입력하지 마세요." }
+  ] }
+];
+
 /* =====================================================================
    저장소 — 지금은 브라우저(localStorage)에 저장합니다.
    데이터베이스를 연결할 때는 이 db 부분만 바꾸면 됩니다.
@@ -535,13 +628,15 @@ function cardHtml(c) {
 function renderHome() {
   $("#homeCats").innerHTML = CATEGORIES.map((cat) => {
     const list = COURSES.filter((c) => c.category === cat.name);
-    return `<a class="cat" href="#/courses?cat=${encodeURIComponent(cat.name)}">
-      <i class="dot c-${cat.color}"></i><h2>${cat.name}</h2><p>${cat.summary}</p>
-      <ul>${list.slice(0, 3).map((c) => `<li>${esc(c.title)}</li>`).join("")}</ul></a>`;
+    return `<article class="cat"><div class="cat-top"><i class="dot c-${cat.color}"></i><span>강의 ${list.length}개</span></div>
+      <h3>${cat.name}</h3><p>${cat.summary}</p>
+      <dl>${LEVELS.map((lv) => `<div><dt>${lv}</dt><dd>${list.filter((c) => c.level === lv).map((c) => `<a href="#/course/${c.id}">${esc(c.title)}</a>`).join("")}</dd></div>`).join("")}</dl>
+      <a class="more" href="#/courses?cat=${encodeURIComponent(cat.name)}">${cat.name} 강의 보기</a></article>`;
   }).join("");
   $("#homeCourses").innerHTML = CATEGORIES.map((cat) => cardHtml(COURSES.find((c) => c.category === cat.name && c.level === LEVELS[0]))).join("");
   $("#gradeIntro").textContent = `가입하면 ${num(SIGNUP_POINT)}P를 드립니다. 누적 결제 금액이 늘면 등급과 적립률이 함께 올라갑니다.`;
   $("#homeGrades").innerHTML = GRADES.map((g) => `<li><b>${g.name}</b><strong>${g.rate}%</strong><small>${g.minTotal ? `누적 ${num(g.minTotal / 10000)}만 원부터` : "가입하면 바로"}</small></li>`).join("");
+  renderHomeExtra();
 }
 
 /* 슬라이드: 6초마다 교차 */
@@ -618,6 +713,7 @@ function renderCourse(id) {
         <section><h2>학습 목표</h2><ul class="checks">${c.goals.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></section>
         <section><h2>이런 분께 추천합니다</h2><ul class="checks">${c.targets.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></section>
         <section><h2>커리큘럼</h2><ol class="lessons">${lessons.map((l) => `<li><span class="n">${l.order}강</span><span class="t">${esc(l.title)}</span>${l.isPreview ? `<a href="#/preview/${l.id}">맛보기</a>` : ""}<span class="m">${l.minutes}분</span></li>`).join("")}</ol></section>
+        <section><h2>실습 과제</h2>${ASSIGNMENTS.filter((a) => a.courseId === c.id).map((a) => `<div class="teacher"><b>${esc(a.title)}</b><p>제출할 결과물: ${esc(a.output)}</p><a href="#/assignments/${a.id}">과제와 채점 기준 보기</a></div>`).join("")}</section>
         <section><h2>강사 소개</h2><div class="teacher"><b>${esc(teacher.name)}</b><span class="badge">예시</span><p>${esc(teacher.bio)}</p></div></section>
       </div>
       <aside class="buy" aria-label="수강 신청">
@@ -726,7 +822,8 @@ function renderClassroom() {
         <div><h2>${esc(c.title)}</h2>
           <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r.percent}" aria-label="진도율"><i style="width:${r.percent}%"></i></div>
           <p><b style="color:var(--ink)">진도율 ${r.percent}%</b> (${r.total}차시 중 ${r.count}차시 완료)</p>
-          <p>${active ? `남은 수강 기간 ${daysLeft(e)}일, ${dateText(e.expiresAt)}까지` : "수강 기간이 끝났습니다"}</p></div>
+          <p>${active ? `남은 수강 기간 ${daysLeft(e)}일, ${dateText(e.expiresAt)}까지` : "수강 기간이 끝났습니다"}</p>
+          <p>${ASSIGNMENTS.filter((a) => a.courseId === c.id).map((a) => { const s = submissionOf(a.id); return `<a href="#/assignments/${a.id}">과제: ${esc(a.title)}</a> ${s ? `제출 완료, ${s.total}점` : "미제출"}`; }).join("")}</p></div>
         <div class="actions">${active ? `<a class="btn" href="#/learn/${resumeLesson(e).id}">${r.percent === 100 ? "다시 보기" : r.count || e.lastLessonId ? "이어보기" : "학습 시작"}</a>` : `<a class="btn" href="#/course/${c.id}">다시 신청하기</a>`}
           ${r.percent === 100 ? `<a class="btn btn-line" href="#/certificate/${c.id}">수료증 보기</a>` : ""}</div></article>`;
     }).join("");
@@ -766,10 +863,10 @@ function renderLearn(id, preview) {
   updateEnrollment(c.id, { lastLessonId: l.id });
   const done = doneIds(), r = rateOf(c.id), i = lessons.indexOf(l), prev = lessons[i - 1], next = lessons[i + 1];
   $("#learnBody").innerHTML = `<p class="crumb"><a href="#/classroom">내 강의실</a> &gt; ${esc(c.title)}</p>
-    <div class="learn"><div>${stageHtml(c, l)}
+    <div class="learn learn-toc"><div>${stageHtml(c, l)}
       <h1>${l.order}강. ${esc(l.title)}</h1><p>${l.minutes}분</p>
       <div class="actions">${done.has(l.id) ? `<button class="btn btn-line" type="button" data-act="undo" data-id="${l.id}">학습 완료 취소</button>` : `<button class="btn" type="button" data-act="complete" data-id="${l.id}">학습 완료</button>`}
-        ${prev ? `<a class="btn btn-line" href="#/learn/${prev.id}">이전 차시</a>` : ""}${next ? `<a class="btn btn-line" href="#/learn/${next.id}">다음 차시</a>` : ""}</div></div>
+        ${prev ? `<a class="btn btn-line" href="#/learn/${prev.id}">이전 차시</a>` : ""}${next ? `<a class="btn btn-line" href="#/learn/${next.id}">다음 차시</a>` : ""}<a class="btn btn-line" href="#/assignments/${ASSIGNMENTS.find((a) => a.courseId === c.id).id}">과제 보기</a></div></div>
     <aside class="side"><h2>${esc(c.title)}</h2>
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r.percent}" aria-label="진도율"><i style="width:${r.percent}%"></i></div>
       <p>진도율 <b id="learnRate">${r.percent}%</b>, 남은 수강 기간 ${daysLeft(e)}일</p>
@@ -804,14 +901,229 @@ function renderCertificate(id) {
 
 const notFound = (box) => { $(box).innerHTML = `<h1 class="title">찾는 내용이 없습니다</h1>` + emptyBox("주소가 바뀌었거나 없는 화면입니다.", "#/courses", "전체 강의 보기"); };
 
+
+/* =====================================================================
+   학습 지원: 차시 펼쳐 보기 · 자가진단 · 과제 · 프롬프트 연습 · 커뮤니티 · 이용 안내
+   ===================================================================== */
+// diagnostics { 회원번호 또는 "guest": { answers, interest, doneAt } }
+// submissions { memberId, assignmentId, text, link, scores, total, submittedAt }
+// posts       { id, memberId, author, kind, title, body, createdAt }
+// comments    { id, postId, memberId, author, body, createdAt }
+
+/* 첫 화면: 한 차시씩 펼쳐 보기 */
+let pickCourse = 1, pickOrder = 1;
+function renderPicker() {
+  const c = courseOf(pickCourse), lessons = lessonsOf(c.id), l = lessons[pickOrder - 1];
+  $("#picker").innerHTML = `
+    <div class="picker-text">
+      <h2><span>강의에서</span> 한 차시를 펼쳐 보세요</h2>
+      <label class="pick-course">강의 고르기<select id="pickCourse">${CATEGORIES.map((g) => `<optgroup label="${g.name}">${COURSES.filter((x) => x.category === g.name).map((x) => `<option value="${x.id}" ${x.id === c.id ? "selected" : ""}>${esc(x.title)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+      <div class="pick-bar"><button type="button" data-act="pick-prev" ${pickOrder === 1 ? "disabled" : ""}>이전 차시</button><b aria-live="polite">${lessons.length}차시 중 ${pickOrder}강</b><button type="button" data-act="pick-next" ${pickOrder === lessons.length ? "disabled" : ""}>다음 차시</button></div>
+      <ol class="pick-list">${lessons.map((x) => `<li ${x === l ? 'aria-current="true"' : ""}><button type="button" data-act="pick" data-id="${x.order}"><span>${x.order}강</span>${esc(x.title)}<small>${x.minutes}분</small></button></li>`).join("")}</ol>
+      <div class="actions">${l.isPreview ? `<a class="btn" href="#/preview/${l.id}">1강 맛보기</a>` : ""}<a class="btn ${l.isPreview ? "btn-line" : ""}" href="#/course/${c.id}">강의 자세히 보기</a></div>
+    </div>
+    <img src="${c.image}" alt="${esc(c.title)} 강의 대표 그림" width="800" height="600">`;
+}
+
+function renderHomeExtra() {
+  const hours = Math.floor(LESSONS.reduce((s, l) => s + l.minutes, 0) / 60);
+  $("#stats").innerHTML = [[COURSES.length, "개", "전체 강의"], [CATEGORIES.length, "개", "분류"], [LESSONS.length, "차시", "커리큘럼"], [hours, "시간", "총 학습 시간"], [ASSIGNMENTS.length, "개", "실습 과제"], [LESSONS.filter((l) => l.isPreview).length, "강", "무료 맛보기"]]
+    .map(([n, unit, label]) => `<li><strong>${n}<small>${unit}</small></strong>${label}</li>`).join("");
+  renderPicker();
+  $("#homeWorks").innerHTML = CATEGORIES.flatMap((g) => COURSES.filter((c) => c.category === g.name).slice(-2)).map((c) => {
+    const a = ASSIGNMENTS.find((x) => x.courseId === c.id);
+    return `<li><a href="#/assignments/${a.id}"><i class="dot c-${colorOf(c.category)}"></i><b>${esc(a.title)}</b><span>${esc(a.output)}</span></a></li>`;
+  }).join("");
+}
+
+/* 자가진단 */
+const levelByScore = (s) => (s <= 1 ? LEVELS[0] : s <= 3 ? LEVELS[1] : LEVELS[2]);
+const savedDiagnosis = () => db.get("diagnostics", {})[cartKey()];
+function diagnose(d) {
+  const scores = CATEGORIES.map((g) => ({ ...g, score: DIAGNOSTIC.filter((q) => q.category === g.name).reduce((s, q) => s + d.answers[q.id], 0) }));
+  const main = scores.find((s) => s.name === d.interest);
+  const weak = scores.filter((s) => s !== main).sort((a, b) => a.score - b.score)[0];
+  const open = COURSES.filter((c) => !isActive(enrollmentOf(c.id)));
+  const near = (g) => { const want = LEVELS.indexOf(levelByScore(g.score)); return open.filter((c) => c.category === g.name).sort((a, b) => Math.abs(LEVELS.indexOf(a.level) - want) - Math.abs(LEVELS.indexOf(b.level) - want) || a.id - b.id); };
+  const first = near(main).slice(0, 3);
+  return { scores, main, weak, courses: [...first, ...near(weak).slice(0, 4 - first.length)] };
+}
+function renderDiagnostic() {
+  const d = savedDiagnosis();
+  if (d) {
+    const r = diagnose(d);
+    $("#diagnosticBody").innerHTML = `<div class="result"><h2>${r.main.name}, <b>${levelByScore(r.main.score)}</b>부터 시작하세요</h2>
+      <p>${dateText(d.doneAt)}에 진단한 결과입니다. 스스로 답한 내용을 바탕으로 한 추천이니 참고로 활용하세요.</p>
+      <ul class="levels">${r.scores.map((s) => `<li><span>${s.name}</span><div class="bar"><i style="width:${s.score * 25}%"></i></div><b>${levelByScore(s.score)}</b></li>`).join("")}</ul>
+      <button class="btn btn-line" type="button" data-act="rediagnose">다시 진단하기</button></div>
+      <h2 class="sub">추천 강의</h2><p class="count">관심 분류인 ${r.main.name}에서 고르고, 가장 낮게 나온 ${r.weak.name} 강의를 더했습니다.</p>
+      <div class="cards">${r.courses.map(cardHtml).join("")}</div>`;
+    return;
+  }
+  $("#diagnosticBody").innerHTML = `<form id="diagnosticForm" novalidate>
+    <ol class="questions">${DIAGNOSTIC.map((q) => `<li><fieldset><legend>${q.id}. ${esc(q.text)}</legend><div class="opts">${DIAGNOSTIC_ANSWERS.map((a) => `<label><input type="radio" name="q${q.id}" value="${a.score}"><span>${a.label}</span></label>`).join("")}</div></fieldset></li>`).join("")}
+      <li><fieldset><legend>${DIAGNOSTIC.length + 1}. 지금 가장 배우고 싶은 분류는 무엇인가요?</legend><div class="opts">${CATEGORIES.map((g) => `<label><input type="radio" name="interest" value="${g.name}"><span>${g.name}</span></label>`).join("")}</div></fieldset></li></ol>
+    <p class="error" role="alert"></p><button class="btn" type="submit">결과 보기</button></form>`;
+}
+
+/* 과제 */
+const submissionOf = (id) => { const m = me(); return m && db.get("submissions", []).find((s) => s.memberId === m.id && s.assignmentId === id); };
+let workCat = "";
+function renderAssignments(id) {
+  const a = id && ASSIGNMENTS.find((x) => x.id === Number(id));
+  if (id && !a) return notFound("#assignmentsBody");
+  if (!a) {
+    $("#assignmentsBody").innerHTML = `<div class="chips" role="group" aria-label="분류">${[["", "전체 분류"], ...CATEGORIES.map((g) => [g.name, g.name])].map(([v, t]) => `<button type="button" data-act="work-cat" data-value="${v}" aria-pressed="${workCat === v}">${t}</button>`).join("")}</div>
+      <ul class="works">${ASSIGNMENTS.filter((x) => !workCat || courseOf(x.courseId).category === workCat).map((x) => { const c = courseOf(x.courseId), s = submissionOf(x.id); return `<li><a href="#/assignments/${x.id}"><i class="dot c-${colorOf(c.category)}"></i><b>${esc(x.title)}</b><span>${esc(x.output)}</span><small>${s ? `<em>제출 완료, 자기 점검 ${s.total}점</em>` : esc(c.title)}</small></a></li>`; }).join("")}</ul>`;
+    return;
+  }
+  const c = courseOf(a.courseId), s = submissionOf(a.id), active = isActive(enrollmentOf(c.id));
+  document.title = a.title + " | 모두의배움";
+  const form = active ? `<form id="workForm" data-id="${a.id}" novalidate>
+      <label>과제 내용<textarea name="text" rows="9" maxlength="5000">${s ? esc(s.text) : ""}</textarea><small>결과물을 글로 정리하거나, 만든 과정과 돌아본 점을 적으세요.</small></label>
+      <label>결과물 주소 (선택)<input name="link" type="url" maxlength="300" placeholder="https://" value="${s ? esc(s.link) : ""}"></label>
+      <fieldset class="self"><legend>채점 기준으로 스스로 점검하기</legend>${RUBRIC.map((r) => `<label>${r.name} (${r.points}점)<select name="r${r.id}">${[["", "고르세요"], ["1", "충분해요"], ["0.7", "보통이에요"], ["0.4", "부족해요"]].map(([v, t]) => `<option value="${v}" ${s && String(s.scores[r.id]) === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>`).join("")}</fieldset>
+      <p class="error" role="alert"></p><button class="btn" type="submit">${s ? "다시 제출하기" : "과제 제출하기"}</button></form>`
+    : `<div class="empty"><p>${me() ? "이 강의를 수강하면 과제를 제출할 수 있습니다." : "로그인하고 강의를 수강하면 과제를 제출할 수 있습니다."}</p><a class="btn" href="#/course/${c.id}">강의 보기</a></div>`;
+  $("#assignmentsBody").innerHTML = `<p class="crumb"><a href="#/assignments">전체 과제</a> &gt; ${esc(c.title)}</p>
+    <h2 class="work-title">${esc(a.title)}</h2><p class="lead">제출할 결과물: ${esc(a.output)}</p>
+    ${s ? `<p class="notice ok">${dateText(s.submittedAt)}에 제출했습니다. 자기 점검 점수는 <b>${s.total}점</b>입니다.${/^https?:\/\//i.test(s.link) ? ` <a href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">결과물 열기</a>` : ""}</p>` : ""}
+    <h2 class="sub">요구 사항</h2><ul class="checks">${a.requirements.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+    <h2 class="sub">채점 기준</h2><table class="table"><thead><tr><th>기준</th><th>내용</th><th>배점</th></tr></thead><tbody>${RUBRIC.map((r) => `<tr><td>${r.name}</td><td>${r.description}</td><td>${r.points}점</td></tr>`).join("")}</tbody></table>
+    <h2 class="sub">제출하기</h2>${form}`;
+}
+
+/* 프롬프트 연습 */
+function checkPrompt(text) {
+  const items = PROMPT_CHECKS.map((c) => ({ ...c, ok: c.words.some((w) => text.includes(w)) }));
+  const pass = items.filter((i) => i.ok).length;
+  $("#promptResult").innerHTML = `<h2>${items.length}가지 가운데 ${pass}가지가 들어 있습니다</h2><ul class="prompt-list">${items.map((i) => `<li class="${i.ok ? "ok" : ""}"><b>${i.name}</b><em>${i.ok ? "있음" : "없음"}</em>${i.ok ? "" : `<p>${esc(i.tip)}</p>`}</li>`).join("")}</ul>
+    <p class="count">정해진 낱말이 들어 있는지만 살펴보는 간단한 점검입니다. AI가 채점하는 것이 아니니 참고로만 쓰세요.</p>
+    <a class="btn btn-line" href="#/course/3">프롬프트 강의 보기</a>`;
+}
+
+/* 커뮤니티 */
+let postKind = "";
+function renderCommunity(id) {
+  const m = me(), posts = db.get("posts", []), comments = db.get("comments", []);
+  if (id) {
+    const p = posts.find((x) => x.id === Number(id));
+    if (!p) return notFound("#communityBody");
+    const list = comments.filter((c) => c.postId === p.id);
+    $("#communityBody").innerHTML = `<p class="crumb"><a href="#/community">커뮤니티</a> &gt; ${p.kind}</p>
+      <article class="post"><h2 class="work-title">${esc(p.title)}</h2><p class="count">${esc(p.author)}, ${dateText(p.createdAt)}</p><p class="body">${esc(p.body)}</p>
+      ${m && m.id === p.memberId ? `<button class="text-btn" type="button" data-act="post-delete" data-id="${p.id}">글 삭제</button>` : ""}</article>
+      <h2 class="sub">댓글 ${list.length}개</h2><ul class="comments">${list.map((c) => `<li><b>${esc(c.author)}</b> <small>${dateText(c.createdAt)}</small><p class="body">${esc(c.body)}</p>${m && m.id === c.memberId ? `<button class="text-btn" type="button" data-act="comment-delete" data-id="${c.id}">댓글 삭제</button>` : ""}</li>`).join("")}</ul>
+      ${m ? `<form id="commentForm" data-id="${p.id}" novalidate><label>댓글 쓰기<textarea name="body" rows="3" maxlength="1000"></textarea></label><p class="error" role="alert"></p><button class="btn" type="submit">댓글 남기기</button></form>` : `<p><a href="#/login">로그인</a>하면 댓글을 쓸 수 있습니다.</p>`}`;
+    return;
+  }
+  const list = posts.filter((p) => !postKind || p.kind === postKind).sort((a, b) => b.id - a.id);
+  $("#communityBody").innerHTML = `<p class="notice">지금은 체험용이라 글이 이 브라우저에만 저장됩니다. 데이터베이스를 연결하면 다른 학습자와 함께 볼 수 있습니다.</p>
+    <div class="chips" role="group" aria-label="글 종류">${["", ...POST_KINDS].map((k) => `<button type="button" data-act="post-kind" data-value="${k}" aria-pressed="${postKind === k}">${k || "전체 글"}</button>`).join("")}</div>
+    ${list.length ? `<ul class="posts">${list.map((p) => `<li><a href="#/community/${p.id}"><small>${p.kind}</small><b>${esc(p.title)}</b><span>${esc(p.author)}, ${dateText(p.createdAt)}, 댓글 ${comments.filter((c) => c.postId === p.id).length}개</span></a></li>`).join("")}</ul>` : `<div class="empty posts-empty"><p>아직 글이 없습니다. 궁금한 점이나 오늘 배운 내용을 첫 글로 남겨 보세요.</p></div>`}
+    <h2 class="sub">글쓰기</h2>
+    ${m ? `<form id="postForm" novalidate><label>글 종류<select name="kind">${POST_KINDS.map((k) => `<option>${k}</option>`).join("")}</select></label><label>제목<input name="title" maxlength="80"></label><label>내용<textarea name="body" rows="7" maxlength="3000"></textarea></label><p class="error" role="alert"></p><button class="btn" type="submit">글 올리기</button></form>` : `<p>글을 쓰려면 <a href="#/login">로그인</a>하세요.</p>`}`;
+}
+const nextId = (table) => db.get(table, []).reduce((max, x) => Math.max(max, x.id), 0) + 1;
+
+/* 이용 안내 */
+function renderGuide(id) {
+  const i = Math.max(0, GUIDES.findIndex((g) => g.id === id)), g = GUIDES[i], prev = GUIDES[i - 1], next = GUIDES[i + 1];
+  document.title = g.title + " | 모두의배움";
+  $("#guideBody").innerHTML = `<nav class="toc" aria-label="이용 안내 목차"><h2>목차</h2><ol>${GUIDES.map((x) => `<li><a href="#/guide/${x.id}" ${x === g ? 'aria-current="page"' : ""}>${x.title}</a></li>`).join("")}</ol></nav>
+    <div class="guide-main"><h1>${g.title}</h1>
+      ${g.teachers ? `<p>아래 강사 정보는 모두 예시입니다.</p>${INSTRUCTORS.map((t) => `<div class="teacher"><b>${esc(t.name)}</b><span class="badge">예시</span><p>${t.field} 담당</p><p>${esc(t.bio)}</p><a href="#/courses?cat=${encodeURIComponent(t.field)}">담당 강의 보기</a></div>`).join("")}` : ""}
+      ${g.sections.map((s) => `<h2>${s.heading}</h2>${s.text ? `<p>${s.text}</p>` : ""}${s.list ? (s.ordered ? `<ol class="steps">${s.list.map((x) => `<li>${x}</li>`).join("")}</ol>` : `<ul class="checks">${s.list.map((x) => `<li>${x}</li>`).join("")}</ul>`) : ""}`).join("")}
+      <div class="actions pager">${prev ? `<a class="btn btn-line" href="#/guide/${prev.id}">이전: ${prev.title}</a>` : ""}${next ? `<a class="btn" href="#/guide/${next.id}">다음: ${next.title}</a>` : `<a class="btn" href="#/diagnostic">자가진단 시작하기</a>`}</div></div>`;
+}
+
+/* 화면 설정 */
+function applySettings() {
+  const s = { theme: "light", size: "1", ...db.get("settings", {}) };
+  const dark = s.theme === "dark" || (s.theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.documentElement.style.setProperty("--zoom", s.size);
+  $('meta[name="theme-color"]').content = dark ? "#171a20" : "#fcfcfa";
+  $$("#settings input").forEach((i) => (i.checked = s[i.name] === i.value));
+}
+$("#settings").addEventListener("change", (e) => { db.set("settings", { ...db.get("settings", {}), [e.target.name]: e.target.value }); applySettings(); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applySettings);
+document.addEventListener("click", (e) => { if (!e.target.closest("#settings")) $("#settings").open = false; });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#settings").open) { $("#settings").open = false; $("#settings summary").focus(); } });
+
+/* 학습 지원 화면의 입력 처리 */
+document.addEventListener("change", (e) => { if (e.target.id === "pickCourse") { pickCourse = Number(e.target.value); pickOrder = 1; renderPicker(); $("#pickCourse").focus(); } });
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const id = Number(b.dataset.id), act = b.dataset.act;
+  if (act.startsWith("pick")) {
+    pickOrder = act === "pick" ? id : pickOrder + (act === "pick-next" ? 1 : -1);
+    renderPicker();
+    const same = $(`[data-act="${act}"]${act === "pick" ? `[data-id="${id}"]` : ""}`);
+    (same.disabled ? $(".pick-bar button:not([disabled])") : same).focus();
+  }
+  if (act === "rediagnose") { const all = { ...db.get("diagnostics", {}) }; delete all[cartKey()]; db.set("diagnostics", all); renderDiagnostic(); window.scrollTo(0, 0); }
+  if (act === "work-cat") { workCat = b.dataset.value; renderAssignments(); $(`[data-act="work-cat"][data-value="${workCat}"]`).focus(); }
+  if (act === "post-kind") { postKind = b.dataset.value; renderCommunity(); $(`[data-act="post-kind"][data-value="${postKind}"]`).focus(); }
+  const m = me();
+  if (act === "post-delete" && m && confirm("이 글과 댓글을 삭제할까요? 되돌릴 수 없습니다.")) {
+    db.set("posts", db.get("posts", []).filter((p) => !(p.id === id && p.memberId === m.id)));
+    db.set("comments", db.get("comments", []).filter((c) => c.postId !== id));
+    toast("글을 삭제했습니다."); go("/community");
+  }
+  if (act === "comment-delete" && m) {
+    const c = db.get("comments", []).find((x) => x.id === id && x.memberId === m.id);
+    if (c) { db.set("comments", db.get("comments", []).filter((x) => x !== c && x.id !== id)); renderCommunity(c.postId); toast("댓글을 삭제했습니다."); }
+  }
+});
+document.addEventListener("submit", (e) => {
+  const f = e.target, m = me(), v = (n) => f.elements[n].value.trim();
+  const fail = (text) => { $(".error", f).textContent = text; };
+  if (!["diagnosticForm", "workForm", "promptForm", "postForm", "commentForm"].includes(f.id)) return;
+  e.preventDefault();
+  if (f.id === "promptForm") { const text = v("prompt"); fail(text ? "" : "점검할 프롬프트를 입력하세요."); if (text) checkPrompt(text); return; }
+  if (f.id === "diagnosticForm") {
+    const data = new FormData(f), missing = DIAGNOSTIC.find((q) => data.get("q" + q.id) === null);
+    if (missing) return fail(`${missing.id}번 문항에 답해 주세요.`);
+    if (!data.get("interest")) return fail("가장 배우고 싶은 분류를 골라 주세요.");
+    const answers = Object.fromEntries(DIAGNOSTIC.map((q) => [q.id, Number(data.get("q" + q.id))]));
+    db.set("diagnostics", { ...db.get("diagnostics", {}), [cartKey()]: { answers, interest: data.get("interest"), doneAt: Date.now() } });
+    renderDiagnostic(); window.scrollTo(0, 0); return;
+  }
+  if (!m) { go("/login"); return; }
+  if (f.id === "workForm") {
+    const a = ASSIGNMENTS.find((x) => x.id === Number(f.dataset.id)), link = v("link");
+    if (!isActive(enrollmentOf(a.courseId))) return renderAssignments(a.id);
+    if (v("text").length < 10) return fail("과제 내용을 10자 이상 적어 주세요.");
+    if (link && !/^https?:\/\/\S+\.\S+/i.test(link)) return fail("결과물 주소는 https:// 로 시작하게 적어 주세요.");
+    if (RUBRIC.some((r) => !v("r" + r.id))) return fail("채점 기준 네 가지를 모두 골라 주세요.");
+    const scores = Object.fromEntries(RUBRIC.map((r) => [r.id, Number(v("r" + r.id))]));
+    const total = Math.round(RUBRIC.reduce((s, r) => s + r.points * scores[r.id], 0));
+    db.set("submissions", [...db.get("submissions", []).filter((s) => !(s.memberId === m.id && s.assignmentId === a.id)), { memberId: m.id, assignmentId: a.id, text: v("text"), link, scores, total, submittedAt: Date.now() }]);
+    renderAssignments(a.id); window.scrollTo(0, 0); toast("과제를 제출했습니다.");
+  }
+  if (f.id === "postForm") {
+    if (!v("title") || !v("body")) return fail("제목과 내용을 모두 적어 주세요.");
+    const id = nextId("posts");
+    db.set("posts", [...db.get("posts", []), { id, memberId: m.id, author: m.name, kind: v("kind"), title: v("title"), body: v("body"), createdAt: Date.now() }]);
+    toast("글을 올렸습니다."); go("/community/" + id);
+  }
+  if (f.id === "commentForm") {
+    if (!v("body")) return fail("댓글 내용을 적어 주세요.");
+    db.set("comments", [...db.get("comments", []), { id: nextId("comments"), postId: Number(f.dataset.id), memberId: m.id, author: m.name, body: v("body"), createdAt: Date.now() }]);
+    renderCommunity(f.dataset.id); toast("댓글을 남겼습니다.");
+  }
+});
+
 /* ---------- 화면 이동 ---------- */
-const TITLES = { courses: "전체 강의", cart: "장바구니", checkout: "체험 결제", done: "주문 완료", login: "로그인", signup: "회원가입", mypage: "마이페이지", classroom: "내 강의실", certificate: "수료증" };
+const TITLES = { courses: "전체 강의", diagnostic: "자가진단", assignments: "과제와 채점 기준", prompt: "프롬프트 연습", community: "커뮤니티", guide: "이용 안내", cart: "장바구니", checkout: "체험 결제", done: "주문 완료", login: "로그인", signup: "회원가입", mypage: "마이페이지", classroom: "내 강의실", certificate: "수료증" };
 let firstRoute = true;
 function route() {
   if (location.hash && !location.hash.startsWith("#/")) return; // 본문 바로가기 등
   const [path, query] = (location.hash.slice(1) || "/").split("?");
   const [, name, id] = path.split("/");
-  const views = { courses: "courses", course: "course", cart: "cart", checkout: "checkout", done: "done", login: "login", signup: "signup", mypage: "mypage", classroom: "classroom", learn: "learn", preview: "learn", certificate: "certificate" };
+  const views = { diagnostic: "diagnostic", assignments: "assignments", prompt: "prompt", community: "community", guide: "guide", courses: "courses", course: "course", cart: "cart", checkout: "checkout", done: "done", login: "login", signup: "signup", mypage: "mypage", classroom: "classroom", learn: "learn", preview: "learn", certificate: "certificate" };
   const view = views[name] || "home";
   if ((view === "login" || view === "signup") && me()) { location.replace("#/mypage"); return; }
   document.title = TITLES[view] ? TITLES[view] + " | 모두의배움" : "모두의배움 | AI·디지털 활용 온라인 강의";
@@ -829,6 +1141,10 @@ function route() {
     renderCourses();
   }
   if (view === "course") renderCourse(id);
+  if (view === "diagnostic") renderDiagnostic();
+  if (view === "assignments") renderAssignments(id);
+  if (view === "community") renderCommunity(id);
+  if (view === "guide") renderGuide(id);
   if (view === "cart") renderCart();
   if (view === "checkout") renderCheckout();
   if (view === "done") renderDone(id);
@@ -905,5 +1221,6 @@ $("#loginForm").addEventListener("submit", (e) => {
 });
 
 window.addEventListener("hashchange", route);
+applySettings();
 initSlides();
 route();
